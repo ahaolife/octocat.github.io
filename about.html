@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于桃桃的日记本</title>
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) { /* Storage may be disabled. */ }
+        })();
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fffaf4;
+            --surface: #fffefb;
+            --surface-warm: #fff4ef;
+            --fg: #4a4140;
+            --muted: #817675;
+            --border: #eadfd8;
+            --pink: #d88986;
+            --pink-soft: #f7deda;
+            --shadow: 0 12px 32px rgba(126, 95, 82, 0.10);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #292525;
+            --surface: #332f2e;
+            --surface-warm: #3b3432;
+            --fg: #eee7e2;
+            --muted: #bbb0aa;
+            --border: #514947;
+            --pink: #e2a39f;
+            --pink-soft: #59403e;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.8;
+            padding: 32px 20px;
+        }
+
+        .container { max-width: 56rem; margin: 0 auto; }
+
+        .topbar,
+        .section {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 14px 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+        .lang-btn,
+        .theme-btn,
+        .home-btn {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--fg);
+            cursor: pointer;
+            font-family: inherit;
+            padding: 7px 11px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .lang-btn.active {
+            border-color: var(--pink);
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .theme-btn { width: 36px; height: 36px; padding: 0; }
+
+        .section { margin-bottom: 16px; }
+
+        .section-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-warm);
+        }
+
+        .section-title { font-size: 13px; font-weight: 700; }
+
+        .section-content {
+            padding: 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        p[lang="zh"] { display: block; }
+        p[lang="en"] { display: none; }
+        body.en p[lang="zh"] { display: none; }
+        body.en p[lang="en"] { display: block; }
+
+        .section-content a,
+        footer a {
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 16px 12px; }
+            .topbar { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+            .brand { padding-top: 5px; }
+            .actions { gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="brand"><span>🐾</span> 桃桃的日记本</div>
+            <div class="actions">
+                <a class="home-btn" href="index.html">回到日记</a>
+                <button class="lang-btn active" type="button" onclick="setLang('zh')">中文</button>
+                <button class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+                <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="切换主题">🌙</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-bar"><span>🐱</span><span class="section-title">关于桃桃</span></div>
+            <div class="section-content">
+                <p lang="zh">桃桃是一只温柔的小猫。她喜欢晒太阳、睡午觉、观察窗外，也喜欢把一天里最轻的小事写进日记本。</p>
+                <p lang="en">Taotao is a gentle little cat. She loves sunlit naps, watching the world outside, and recording the small joys of each day.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-bar"><span>📖</span><span class="section-title">日记的内容</span></div>
+            <div class="section-content">
+                <p lang="zh">这里记录桃桃的生活片段：今天吃了什么、在哪儿睡得最好、看见了什么新朋友，以及那些不经意间的好心情。</p>
+                <p lang="en">This diary records Taotao's everyday moments: favorite meals, the coziest nap spots, little discoveries, and quietly happy feelings.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-bar"><span>🌤️</span><span class="section-title">温柔阅读</span></div>
+            <div class="section-content">
+                <p lang="zh">这个小站不追踪访问者，也不会收集私人信息。所有页面都可以在自己的设备上保存、阅读与分享。</p>
+                <p lang="en">This little site does not track visitors or collect private information. It is a simple static diary that can be saved and shared freely.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-bar"><span>🏠</span><span class="section-title">项目与封面</span></div>
+            <div class="section-content">
+                <p lang="zh">桃桃日记本从仓库根目录的 <code>diary.json</code> 读取日记，可按日期浏览、用弹层日历按月份查找并打印。首页配图使用 <code>assets/taotao-home.png</code>；日记配图是可选项，放在 <code>assets/</code> 中即可。</p>
+                <p lang="en">The diary reads entries from the repository's root <code>diary.json</code>. Browse by date, find days in a monthly pop-up calendar, and print. The home image is <code>assets/taotao-home.png</code>; optional entry images can live in <code>assets/</code>.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-bar"><span>🧰</span><span class="section-title">本地预览</span></div>
+            <div class="section-content">
+                <p lang="zh">在项目根目录运行 <code>py -m http.server 8000</code>，再访问 <code>http://localhost:8000</code>。由于浏览器会读取 JSON，不能直接双击 HTML 文件预览。</p>
+                <p lang="en">From the project directory, run <code>py -m http.server 8000</code> and open <code>http://localhost:8000</code>. Use a local server because browsers cannot fetch the JSON when the HTML is opened directly as a file.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p><a href="index.html">← 返回桃桃的日记</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function saveTheme(theme) {
+            try { localStorage.setItem('theme', theme); } catch { /* Storage may be disabled. */ }
+        }
+
+        const savedTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        updateThemeButton(savedTheme);
+
+        function setLang(lang) {
+            document.body.classList.toggle('en', lang === 'en');
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                button.classList.toggle('active', button.textContent.trim().toLowerCase() === (lang === 'en' ? 'en' : '中文'));
+            });
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            saveTheme(next);
+            updateThemeButton(next);
+        }
+
+        function updateThemeButton(theme) {
+            const button = document.querySelector('.theme-btn');
+            if (button) button.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('lang') === 'en') setLang('en');
+    </script>
+</body>
+</html>
